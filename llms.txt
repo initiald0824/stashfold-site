@@ -1,17 +1,18 @@
 # StashFold
 
-> Private zero-based envelope budgeting, subscription renewal radar, and 1-second receipt capture for iPhone—with zero bank logins and full local data ownership.
+> 100% on-device zero-based envelope budgeting, subscription renewal radar, and offline receipt capture for iPhone—with zero bank logins and zero cloud uploads.
 
 ## Product Overview
 - Platform: iOS (iPhone, iOS 17.0+)
 - Category: Finance
-- Core Philosophy: Zero bank credentials, zero ads, zero third-party tracking, local-first protected atomic storage, always-free CSV and JSON exports.
+- Core Philosophy: 100% on-device offline architecture, zero bank credentials, zero cloud uploads, zero ads, zero third-party tracking, dual-mirror protected atomic local storage, always-free CSV and JSON snapshot exports.
 - Visual Identity: Warm linen ledger paper, private-banking forest green, vintage copper seals, and serif currency numerals.
 
 ## Core Capabilities
-- Folded Monthly Envelopes: Assign monthly income into envelopes, carry over balances, transfer between envelopes, and monitor daily safe spend and overspend alerts.
-- Subscription Renewal Radar: Track weekly, monthly, quarterly, and annual recurring bills, view annualized cost and monthly average, inspect billing calendar dates, and receive local early renewal alerts.
-- 1-Second Private Capture: Log expenses manually, via Apple Pay iOS Shortcuts transaction automation, via offline Apple Vision OCR receipt scanning, or via optional Pro structured AI splitting (strictly 5 fields, zero chat, zero data retention).
+- Folded Monthly Envelopes: Assign monthly income into envelopes, carry balances forward automatically each month, transfer between envelopes, and monitor daily safe spend and overspend alerts.
+- Subscription Renewal Radar: Track weekly, monthly, quarterly, and annual recurring bills, view annualized cost and monthly average, inspect billing calendar dates, and receive local early renewal notifications.
+- 100% On-Device Capture: Log expenses manually, via Apple Pay iOS Shortcuts transaction automation, via offline Apple Vision OCR receipt scanning, or via on-device speech dictation and local multilingual rule parsing.
+- Multi-Month Trends & Free Exports: Inspect 6-month local income vs. spending charts with StashFold Pro and export full CSV ledgers or JSON snapshots for free anytime.
 - Languages: English (US & UK), German, Japanese, French, Spanish, Korean, Simplified Chinese, and Traditional Chinese.
 
 ## Official Pages

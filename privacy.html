@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy — StashFold</title>
-  <meta name="description" content="StashFold Privacy Policy: zero bank logins, local-first ledger storage, on-device OCR, and ephemeral masked processing for optional Pro AI capture.">
+  <meta name="description" content="StashFold Privacy Policy: 100% on-device offline budgeting, zero bank logins, zero cloud uploads, local Apple Vision OCR, and zero tracking.">
   <link rel="canonical" href="https://initiald0824.github.io/stashfold-site/privacy.html">
   <style>
     :root { --linen:#F5F2EA; --paper:#FCFAF5; --border:#E1D8C6; --forest:#184E3B; --ink:#1B2923; --muted:#5D6962; }
@@ -41,8 +41,8 @@
       <p class="meta">Effective Date: December 29, 2026 &middot; Product: StashFold (iOS)</p>
 
       <p>
-        StashFold is designed from the ground up as a local-first personal finance application.
-        Your budget envelopes, transaction records, and renewal schedules belong solely to you.
+        StashFold is built as a 100% on-device personal finance application.
+        Your budget envelopes, transaction records, receipts, and renewal schedules remain solely on your iPhone.
       </p>
 
       <h2>1. Zero Bank Credentials &amp; No User Accounts</h2>
@@ -51,42 +51,32 @@
         No registration or user account is required to use StashFold.
       </p>
 
-      <h2>2. Local-First Ledger Storage</h2>
+      <h2>2. 100% Local Storage &amp; Zero Cloud Uploads</h2>
       <p>
-        All budget envelopes, transactions, recurring bills, and preferences are stored locally on your iPhone using protected atomic file storage.
-        We do not operate a cloud database of your financial ledger and cannot view, sell, or share your spending records.
+        All budget envelopes, transactions, recurring bills, and preferences are stored exclusively on your iPhone using protected dual-mirror atomic local files.
+        StashFold does not operate a cloud backend, does not upload your receipts, voice notes, or financial records to any developer or third-party server, and cannot view, sell, or share your spending data.
       </p>
 
       <h2>3. On-Device OCR, Camera, Microphone &amp; Notifications</h2>
       <ul>
-        <li><strong>Camera &amp; Photos:</strong> Used solely when you choose to scan a paper receipt. Text recognition runs offline on your device via Apple Vision.</li>
-        <li><strong>Microphone &amp; Speech Recognition:</strong> Used only when you tap Dictate to transcribe an expense note into text.</li>
-        <li><strong>Local Notifications:</strong> Scheduled locally on your device to remind you before upcoming subscription renewal dates.</li>
+        <li><strong>Camera &amp; Photos:</strong> Used solely when you choose to scan a paper receipt. Text recognition runs 100% offline on your device via Apple Vision.</li>
+        <li><strong>Microphone &amp; On-Device Speech Recognition:</strong> Used only when you tap Dictate to transcribe an expense note. StashFold requires Apple's on-device speech recognition and refuses silent remote speech upload if your device or language does not support offline recognition.</li>
+        <li><strong>Local Notifications:</strong> Scheduled locally on your iPhone via Apple's UserNotifications framework to remind you before upcoming subscription renewals.</li>
       </ul>
 
-      <h2>4. Optional StashFold Pro Structured AI Capture</h2>
-      <p>
-        StashFold works completely offline using on-device OCR and rule-based parsing.
-        If you choose to upgrade to StashFold Pro and invoke optional cloud-assisted structured expense parsing, only the single masked expense sentence or receipt text summary you explicitly submit is transmitted over encrypted HTTPS to our hardened parsing gateway to return five structured fields (amount, currency, merchant, envelope hint, and date).
-      </p>
-      <ul>
-        <li>Submitted text is processed transiently in memory to produce the structured result and is <strong>not stored, logged, or used to train AI models</strong>.</li>
-        <li>Requests are authenticated solely with Apple App Attest hardware verification and StoreKit 2 entitlement verification—never with personal identity profiles or banking data.</li>
-      </ul>
-
-      <h2>5. Purchases, Analytics &amp; Advertising</h2>
+      <h2>4. Purchases, Analytics &amp; Advertising</h2>
       <p>
         In-app purchases and subscriptions are processed exclusively by Apple through StoreKit 2.
-        StashFold contains zero third-party advertising SDKs, zero cross-app tracking, and zero behavioral ad trackers.
+        StashFold contains zero third-party analytics SDKs, zero advertising SDKs, zero cross-app tracking, and collects no personal data.
       </p>
 
-      <h2>6. Data Export &amp; Deletion</h2>
+      <h2>5. Data Export &amp; Deletion</h2>
       <p>
-        You may export your complete ledger at any time in CSV or JSON format directly from <em>Ledger &amp; Settings</em> for free.
+        You may export your complete ledger at any time as a CSV spreadsheet or JSON data snapshot directly from <em>Ledger &amp; Settings</em> for free.
         Deleting StashFold from your device removes all local ledger data stored by the app.
       </p>
 
-      <h2>7. Contact Us</h2>
+      <h2>6. Contact Us</h2>
       <p>
         If you have any privacy questions or requests regarding StashFold, contact our support team at
         <a href="mailto:jundai0824@gmail.com">jundai0824@gmail.com</a>.
