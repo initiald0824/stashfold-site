@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://initiald0824.github.io/stashfold-site/sitemap.xml

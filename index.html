@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StashFold — Private Zero-Based Envelope Budget &amp; Renewal Radar for iPhone</title>
+  <meta name="description" content="StashFold is a zero-bank-login, local-first envelope budgeting app for iPhone with subscription renewal alerts, on-device receipt OCR, Apple Pay Shortcuts automation, and free CSV/JSON exports.">
+  <link rel="canonical" href="https://initiald0824.github.io/stashfold-site/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="StashFold — Private Zero-Based Envelope Budget for iPhone">
+  <meta property="og:description" content="Zero bank logins. Local-first folded envelopes, renewal radar, on-device receipt capture, and lifetime data ownership.">
+  <meta property="og:url" content="https://initiald0824.github.io/stashfold-site/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "StashFold",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "iOS 17.0 or later",
+        "url": "https://initiald0824.github.io/stashfold-site/",
+        "description": "Local-first zero-based envelope budget, subscription renewal radar, and 1-second private receipt capture for iPhone without bank logins.",
+        "featureList": [
+          "Zero-based monthly envelope budgeting with daily safe spend line",
+          "Subscription renewal calendar and early local alerts",
+          "On-device Apple Vision OCR receipt capture and Apple Pay Shortcuts automation",
+          "Always-free full CSV and JSON local ledger exports",
+          "Zero bank credentials, zero ads, zero third-party tracking"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Free local edition with optional StashFold Pro upgrades"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "StashFold",
+          "email": "mailto:jundai0824@gmail.com"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does StashFold require connecting my bank account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. StashFold is built for people who want structured envelope budgeting without sharing banking passwords or third-party aggregator tokens. Your ledger stays locally on your iPhone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I log card purchases quickly without bank linking?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use StashFold's built-in iOS Shortcuts action with Apple Pay Transaction Automations, or snap a receipt using offline Apple Vision OCR and optional structured AI capture."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I export my financial history anytime?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Full CSV ledger and JSON backup exports are permanently free for every user—no paywall lock-in."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --linen: #F5F2EA;
+      --paper: #FCFAF5;
+      --elevated: #F0EBDF;
+      --border: #E1D8C6;
+      --forest: #184E3B;
+      --forest-deep: #103629;
+      --copper: #C47F3B;
+      --ink: #1B2923;
+      --muted: #5D6962;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--linen);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    a { color: var(--forest); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(252, 250, 245, 0.92);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(12px);
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: Georgia, "New York", serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--forest);
+    }
+    .seal {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #d79753, var(--copper));
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(196, 127, 59, 0.28);
+    }
+    .nav-links { display: flex; gap: 20px; font-size: 0.94rem; font-weight: 600; }
+    .hero {
+      padding: 64px 0 48px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+    @media (max-width: 800px) { .hero { grid-template-columns: 1fr; padding-top: 40px; } }
+    .eyebrow {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(196, 127, 59, 0.14);
+      color: var(--copper);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: Georgia, "New York", serif;
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      color: var(--forest-deep);
+      margin: 0 0 18px;
+    }
+    .lead { font-size: 1.08rem; color: var(--muted); margin: 0 0 26px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+    .btn-primary { background: var(--forest); color: #fff; }
+    .btn-secondary { background: var(--paper); color: var(--forest); border: 1px solid var(--border); }
+    .ledger-preview {
+      background: linear-gradient(145deg, var(--forest-deep), var(--forest));
+      color: #fff;
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 20px 44px rgba(16, 54, 41, 0.22);
+      border: 1px solid rgba(231, 185, 131, 0.35);
+    }
+    .ledger-label { font-size: 0.75rem; letter-spacing: 0.09em; text-transform: uppercase; opacity: 0.78; }
+    .ledger-amount { font-family: Georgia, "New York", serif; font-size: 2.3rem; font-weight: 700; margin: 4px 0 18px; }
+    .mini-envelope {
+      background: rgba(252, 250, 245, 0.11);
+      border: 1px solid rgba(252, 250, 245, 0.16);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mini-envelope small { display: block; opacity: 0.78; font-size: 0.78rem; }
+    .section { padding: 44px 0; }
+    .section h2 {
+      font-family: Georgia, "New York", serif;
+      font-size: 1.75rem;
+      color: var(--forest-deep);
+      margin: 0 0 10px;
+    }
+    .section-sub { color: var(--muted); margin: 0 0 26px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .card h3 { margin: 0 0 8px; color: var(--forest); font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .pill-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--forest);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./"><span class="seal">S</span>StashFold</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Zero-Bank Private Ledger for iPhone</span>
+        <h1>Fold every dollar into calm, private monthly envelopes.</h1>
+        <p class="lead">
+          StashFold combines tactile zero-based envelope budgeting, a proactive subscription renewal radar,
+          and 1-second receipt &amp; Apple Pay Shortcuts capture—with zero bank credentials, zero ads, and full local ownership.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="./support.html">Get Started &amp; Support</a>
+          <a class="btn btn-secondary" href="./privacy.html">Read Our Privacy Pledge</a>
+        </div>
+      </div>
+
+      <aside class="ledger-preview" aria-label="StashFold envelope summary">
+        <div class="ledger-label">Ready to Assign</div>
+        <div class="ledger-amount">$580.00</div>
+        <div class="mini-envelope">
+          <div><strong>Groceries</strong><small>Daily safe spend tracked locally</small></div>
+          <strong>$554.50</strong>
+        </div>
+        <div class="mini-envelope">
+          <div><strong>Rent &amp; Bills</strong><small>Carry-over &amp; transfers ready</small></div>
+          <strong>$400.00</strong>
+        </div>
+        <div class="mini-envelope">
+          <div><strong>Renewal Radar</strong><small>3-day early renewal alert</small></div>
+          <strong>Active</strong>
+        </div>
+      </aside>
+    </section>
+
+    <section id="features" class="section">
+      <h2>Crafted like a private ledger, built for everyday speed.</h2>
+      <p class="section-sub">Everything runs locally on your iPhone first, without requiring accounts or bank logins.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Zero-Based Folded Envelopes</h3>
+          <p>Assign your monthly income pool into dedicated envelopes, transfer funds across categories in seconds, and see your daily safe-spend line update immediately.</p>
+        </article>
+        <article class="card">
+          <h3>Subscription Renewal Radar</h3>
+          <p>Visualize every weekly, monthly, quarterly, and annual bill on a monthly calendar, calculate annualized totals, and receive early local alerts before auto-renewals hit.</p>
+        </article>
+        <article class="card">
+          <h3>1-Second Private Capture</h3>
+          <p>Bind iOS Shortcuts to Apple Pay transactions, scan paper receipts with offline Apple Vision OCR, or use optional StashFold Pro structured AI parsing for single sentences.</p>
+        </article>
+        <article class="card">
+          <h3>Permanent Data Ownership</h3>
+          <p>Export your entire transaction history to CSV (with formula-injection protection) or full JSON backup anytime for free. No vendor lock-in, ever.</p>
+        </article>
+      </div>
+      <div class="pill-row" aria-label="Supported languages">
+        <span class="pill">English (US &amp; UK)</span>
+        <span class="pill">Deutsch</span>
+        <span class="pill">日本語</span>
+        <span class="pill">Français</span>
+        <span class="pill">Español</span>
+        <span class="pill">한국어</span>
+        <span class="pill">简体中文 &amp; 繁體中文</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Privacy &amp; Architecture Guarantee</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>No Bank Aggregators</h3>
+          <p>StashFold never asks for bank logins, card numbers, or account credentials. Your private financial ledger lives inside protected local storage on your iPhone.</p>
+        </article>
+        <article class="card">
+          <h3>Minimal Optional AI Gateway</h3>
+          <p>Offline OCR and multilingual rule parsing work with zero network access. Optional Pro AI parsing sends only the single masked receipt summary or sentence you submit and stores nothing.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>&copy; 2026 StashFold. All rights reserved.</div>
+      <div>
+        <a href="./privacy.html">Privacy Policy</a> &middot;
+        <a href="./terms.html">Terms of Use</a> &middot;
+        <a href="./support.html">Support</a> &middot;
+        <a href="mailto:jundai0824@gmail.com">jundai0824@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
